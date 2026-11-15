@@ -474,6 +474,7 @@ html, body {
   font-size: 0.84rem;
   font-weight: 500;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
   transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s cubic-bezier(0.32, 0.72, 0, 1);
 }
@@ -594,6 +595,8 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  text-decoration: none;
+  color: inherit;
   cursor: pointer;
   transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s cubic-bezier(0.32, 0.72, 0, 1);
 }
@@ -758,6 +761,40 @@ html, body {
   line-height: 1.68;
   color: var(--route-muted);
   max-width: 72ch;
+}
+
+/* Crawlable Subject Directory Index */
+.seo-subject-directory {
+  border-top: 1px solid var(--route-line);
+  padding: 1.35rem 0 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.seo-subject-directory-title {
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--route-faint);
+}
+
+.seo-subject-directory-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.05rem;
+}
+
+.seo-subject-directory-links a {
+  font-size: 0.8rem;
+  color: var(--route-muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.seo-subject-directory-links a:hover {
+  color: var(--route-gold);
 }
 
 /* Footer */

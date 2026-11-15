@@ -299,11 +299,11 @@ export function buildNotesData() {
     }
   }
 
-  // Write JSON
-  fs.writeFileSync(jsonPath, JSON.stringify(allNotes, null, 2), 'utf8');
+  // Write minified JSON
+  fs.writeFileSync(jsonPath, JSON.stringify(allNotes), 'utf8');
 
-  // Write JS Fallback
-  const jsContent = `window.__FALLBACK_NOTES_DATA__ = ${JSON.stringify(allNotes, null, 2)};\n`;
+  // Write minified JS Fallback
+  const jsContent = `window.__FALLBACK_NOTES_DATA__=${JSON.stringify(allNotes)};\n`;
   fs.writeFileSync(jsPath, jsContent, 'utf8');
 
   console.log(`✅ Successfully compiled ${allNotes.length} notes!`);
@@ -395,8 +395,8 @@ function syncNotificationsHistory(allNotes, existingByUrl, existingByDriveId) {
     notifications = notifications.slice(0, 50);
   }
 
-  fs.writeFileSync(notifJsonPath, JSON.stringify(notifications, null, 2), 'utf8');
-  const notifJsContent = `window.__NOTIFICATIONS_DATA__ = ${JSON.stringify(notifications, null, 2)};\n`;
+  fs.writeFileSync(notifJsonPath, JSON.stringify(notifications), 'utf8');
+  const notifJsContent = `window.__NOTIFICATIONS_DATA__=${JSON.stringify(notifications)};\n`;
   fs.writeFileSync(notifJsPath, notifJsContent, 'utf8');
 
   console.log(`🔔 Notifications synced: ${notifications.length} update batches logged.`);

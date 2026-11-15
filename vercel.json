@@ -8,11 +8,36 @@
       "headers": [
         { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
       ]
+    },
+    {
+      "source": "/(styles|smart-accent)\\.css",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/(theme-color-system|theme-picker)\\.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/(notes-data|notifications)\\.(json|js)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=300, stale-while-revalidate=3600" }
+      ]
+    },
+    {
+      "source": "/(og-image\\.png|favicon\\.svg)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
+      ]
     }
   ],
   "rewrites": [
     { "source": "/notes/:path*", "destination": "/index.html" },
     { "source": "/notes", "destination": "/index.html" },
+    { "source": "/workspace", "destination": "/index.html" },
     { "source": "/resource/:path*", "destination": "/resource" },
     { "source": "/guide", "destination": "/guide" }
   ]
