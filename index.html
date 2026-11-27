@@ -41,8 +41,8 @@
 <link rel="preload" href="/notes-data.json" as="fetch" crossorigin="anonymous"/>
 <link rel="stylesheet" href="/styles.css"/>
 <link rel="stylesheet" href="/smart-accent.css"/>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
-<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet"/></noscript>
 
 <!-- Deferred Non-Blocking Theme Scripts -->
 <script defer src="/theme-color-system.js"></script>
@@ -207,7 +207,9 @@
       </button>
 
       <button class="nav-pill-btn btn-nav-support" id="topNavBtnSupportMe" onclick="openSupportModal('manual')" title="Support this project" aria-label="Support Me" type="button">
-        <span class="support-heart-accent" aria-hidden="true">❤️</span>
+        <svg class="support-heart-accent" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
         <span>Support<span class="support-me-suffix"> Me</span></span>
       </button>
 
@@ -239,9 +241,10 @@
           <div class="hero-cta-group">
             <button class="btn-primary-route" id="heroBtnGoToNotes" onclick="navigateTo('explorer')" type="button">
               <span>Go to Notes</span>
-              <span aria-hidden="true">→</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </button>
             <button class="btn-secondary-route" onclick="openNotificationsModal()" title="View freshly added resources" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
               <span>Recent Updates</span>
             </button>
           </div>
@@ -326,35 +329,50 @@
 
       <div class="stream-cards-grid">
         <a class="landing-stream-card" href="/notes/commerce" onclick="event.preventDefault(); openStreamFromLanding('Commerce')">
-          <span class="stream-card-num">01</span>
+          <div class="stream-card-head">
+            <span class="stream-card-num">01</span>
+            <svg class="stream-card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+          </div>
           <h3 class="landing-stream-name">Commerce Stream</h3>
           <p class="landing-stream-desc">Comprehensive notes for Accounts, Economics, Commerce, Business Studies, and Mathematics with past board solutions.</p>
           <p class="stream-subject-line">Accounts · Economics · Commerce · Maths · English</p>
           <div class="stream-open-action">
             <span>Browse Commerce Notes</span>
-            <span aria-hidden="true">→</span>
+            <span class="stream-open-arrow" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </span>
           </div>
         </a>
 
         <a class="landing-stream-card" href="/notes/science" onclick="event.preventDefault(); openStreamFromLanding('Science')">
-          <span class="stream-card-num">02</span>
+          <div class="stream-card-head">
+            <span class="stream-card-num">02</span>
+            <svg class="stream-card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"></path><path d="M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"></path></svg>
+          </div>
           <h3 class="landing-stream-name">Science Stream</h3>
           <p class="landing-stream-desc">High-yield revision sheets for Physics, Chemistry, Mathematics, Biology, and Computer Science with derivation sheets.</p>
           <p class="stream-subject-line">Physics · Chemistry · Maths · Biology · Comp Sci</p>
           <div class="stream-open-action">
             <span>Browse Science Notes</span>
-            <span aria-hidden="true">→</span>
+            <span class="stream-open-arrow" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </span>
           </div>
         </a>
 
         <a class="landing-stream-card" href="/notes/humanities" onclick="event.preventDefault(); openStreamFromLanding('Humanities')">
-          <span class="stream-card-num">03</span>
+          <div class="stream-card-head">
+            <span class="stream-card-num">03</span>
+            <svg class="stream-card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+          </div>
           <h3 class="landing-stream-name">Humanities Stream</h3>
           <p class="landing-stream-desc">Structured study notes, key terms, case studies, and essay structures for Geography, History, Psychology, Sociology, and Economics.</p>
           <p class="stream-subject-line">Economics · Geography · History · Psychology · Sociology</p>
           <div class="stream-open-action">
             <span>Browse Humanities Notes</span>
-            <span aria-hidden="true">→</span>
+            <span class="stream-open-arrow" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </span>
           </div>
         </a>
       </div>
@@ -430,7 +448,9 @@
             <details class="seo-faq-item">
               <summary>
                 <span>Where can I find free Class 12 ISC notes and study materials?</span>
-                <span class="seo-faq-icon" aria-hidden="true">▾</span>
+                <span class="seo-faq-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </span>
               </summary>
               <div class="seo-faq-answer">
                 ISC.exe 2.0 indexes 890+ curated Class 12 ISC notes, past school prelim papers, formula sheets, and chapter revision guides across Commerce, Science, and Humanities. All files are hosted on Google Drive with zero paywalls.
@@ -440,7 +460,9 @@
             <details class="seo-faq-item">
               <summary>
                 <span>What subjects and academic streams are covered on ISC.exe?</span>
-                <span class="seo-faq-icon" aria-hidden="true">▾</span>
+                <span class="seo-faq-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </span>
               </summary>
               <div class="seo-faq-answer">
                 ISC.exe 2.0 covers all three Class 12 ISC tracks: Commerce (Accounts, Economics, Commerce, Business Studies), Science (Physics, Chemistry, Biology, Mathematics, Computer Science), and Humanities (History, Geography, Psychology, Sociology, English).
@@ -450,7 +472,9 @@
             <details class="seo-faq-item">
               <summary>
                 <span>Are ISC past school prelim papers and specimen papers available?</span>
-                <span class="seo-faq-icon" aria-hidden="true">▾</span>
+                <span class="seo-faq-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </span>
               </summary>
               <div class="seo-faq-answer">
                 Yes, authentic prelim examination papers from top CISCE schools across India and council specimen question papers are indexed and categorized by subject and year.
@@ -460,7 +484,9 @@
             <details class="seo-faq-item">
               <summary>
                 <span>How can I access Class 12 notes free without login or subscriptions?</span>
-                <span class="seo-faq-icon" aria-hidden="true">▾</span>
+                <span class="seo-faq-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </span>
               </summary>
               <div class="seo-faq-answer">
                 All Class 12 notes on ISC.exe 2.0 are completely free to view and download directly via Google Drive. No sign-up, credit card, or account registration is ever required.
@@ -564,7 +590,9 @@
             autocomplete="off"
             oninput="handleSearch(this.value)"
           />
-          <button class="search-clear-btn" id="searchClearBtn" onclick="clearSearch()" title="Clear filter" type="button">✕</button>
+          <button class="search-clear-btn" id="searchClearBtn" onclick="clearSearch()" title="Clear filter" aria-label="Clear search filter" type="button">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
         </div>
       </div>
 
@@ -584,7 +612,9 @@
               <span class="subj-trigger-name" id="subjTriggerName">Economics</span>
               <span class="subj-trigger-count" id="subjTriggerCount">183 notes</span>
             </span>
-            <span class="subj-trigger-chevron" id="subjTriggerChevron" aria-hidden="true">▾</span>
+            <span class="subj-trigger-chevron" id="subjTriggerChevron" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
           </button>
 
           <div class="subject-dropdown-menu" id="subjectDropdownMenu" role="listbox" style="display: none;">
@@ -673,29 +703,51 @@
         </div>
       </div>
 
-      <!-- Empty Canvas State -->
+      <!-- Empty Canvas State (Actionable Launchpad) -->
       <div class="viewer-empty-canvas" id="viewerEmptyCanvas">
-        <div class="empty-icon-frame" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-          </svg>
-        </div>
-        <h2 class="empty-state-title">Select a Note to Read</h2>
-        <p class="empty-state-sub">Choose any subject or chapter on the left to start studying.</p>
-        <div class="empty-shortcuts-row">
-          <span><kbd class="shortcut-kbd">⌘K</kbd>Search</span>
-          <span><kbd class="shortcut-kbd">←</kbd><kbd class="shortcut-kbd">→</kbd>Navigate</span>
-          <span><kbd class="shortcut-kbd">F</kbd>Fullscreen</span>
-          <span><kbd class="shortcut-kbd">S</kbd>Share</span>
+        <div class="empty-launchpad-card">
+          <div class="empty-icon-frame" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+          </div>
+          <span class="empty-state-kicker" id="emptyCanvasSubjectLabel">Study Workspace Ready</span>
+          <h2 class="empty-state-title">Select a Note to Read</h2>
+          <p class="empty-state-sub">Open any folder on the left or launch the first note in your active subject right away.</p>
+          <div class="empty-launchpad-actions">
+            <button class="btn-primary-route" onclick="openFirstVisibleNote()" type="button">
+              <span>Open First Note</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+            <button class="btn-secondary-route" onclick="openSpotlightSearch()" type="button">
+              <span>Search All Notes</span>
+              <kbd class="shortcut-kbd" style="margin-right:0;">⌘K</kbd>
+            </button>
+          </div>
+          <div class="empty-shortcuts-row">
+            <span><kbd class="shortcut-kbd">⌘K</kbd>Search</span>
+            <span><kbd class="shortcut-kbd">←</kbd><kbd class="shortcut-kbd">→</kbd>Navigate</span>
+            <span><kbd class="shortcut-kbd">F</kbd>Fullscreen</span>
+            <span><kbd class="shortcut-kbd">S</kbd>Share</span>
+          </div>
         </div>
       </div>
 
       <!-- Embedded Iframe Preview -->
       <div class="viewer-iframe-canvas" id="viewerIframeCanvas">
         <div class="iframe-loading-spinner" id="iframeLoadingSpinner">
-          <div class="pulse-spinner"></div>
-          <div>Loading Google Drive Preview...</div>
+          <div class="doc-skeleton-sheet" aria-hidden="true">
+            <div class="doc-skeleton-line w-title"></div>
+            <div class="doc-skeleton-line w-full"></div>
+            <div class="doc-skeleton-line w-med"></div>
+            <div class="doc-skeleton-line w-full"></div>
+            <div class="doc-skeleton-line w-short"></div>
+          </div>
+          <div class="doc-loading-status">
+            <div class="pulse-spinner"></div>
+            <span>Loading Google Drive Preview...</span>
+          </div>
         </div>
         <iframe id="previewIframe" src="" allow="autoplay; fullscreen" loading="lazy" onload="if(typeof onIframeLoaded==='function')onIframeLoaded()"></iframe>
 
@@ -708,7 +760,9 @@
                 Shared by <a class="credit-bubble-handle" id="creditBubbleHandle" href="https://www.reddit.com/user/Remarkable_Trash_356/" target="_blank" rel="noopener noreferrer">u/Remarkable_Trash_356</a>
               </span>
             </div>
-            <button class="credit-bubble-close" onclick="hideCreditBubble()" type="button" aria-label="Dismiss credit notice" title="Dismiss">✕</button>
+            <button class="credit-bubble-close" onclick="hideCreditBubble()" type="button" aria-label="Dismiss credit notice" title="Dismiss">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
           </div>
           <div class="credit-bubble-progress">
             <div class="credit-bubble-progress-bar" id="creditBubbleProgressBar"></div>
@@ -721,7 +775,7 @@
   <!-- MODALS -->
 
   <!-- 0. SPOTLIGHT COMMAND PALETTE MODAL (⌘K / Ctrl+K) -->
-  <div class="og-modal-backdrop" id="spotlightModal">
+  <div class="og-modal-backdrop" id="spotlightModal" role="dialog" aria-modal="true" aria-label="Quick note search">
     <div class="spotlight-dialog">
       <div class="spotlight-search-header">
         <span class="spotlight-icon" aria-hidden="true">
@@ -735,6 +789,7 @@
           id="spotlightSearchInput"
           class="spotlight-input"
           placeholder="Search notes, subjects, chapters, PYQs..."
+          aria-label="Search all notes"
           autocomplete="off"
           oninput="handleSpotlightInput(this.value)"
           onkeydown="handleSpotlightKey(event)"
@@ -754,11 +809,13 @@
   </div>
 
   <!-- 1. DISCLAIMER MODAL -->
-  <div class="og-modal-backdrop" id="disclaimerModal">
+  <div class="og-modal-backdrop" id="disclaimerModal" role="dialog" aria-modal="true" aria-labelledby="disclaimerModalTitle">
     <div class="og-modal-window">
       <div class="og-modal-header">
-        <div class="og-modal-title">ISC.exe 2.0 Disclaimer &amp; Notice</div>
-        <button class="og-modal-close" onclick="closeModal('disclaimerModal')" type="button" aria-label="Close">✕</button>
+        <div class="og-modal-title" id="disclaimerModalTitle">ISC.exe 2.0 Disclaimer &amp; Notice</div>
+        <button class="og-modal-close" onclick="closeModal('disclaimerModal')" type="button" aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
       </div>
       <div class="og-modal-body">
         <p><strong>ISC.exe 2.0</strong> is an independent open-access student resource directory created by and for ISC Class 12 candidates. We are not officially affiliated with or endorsed by CISCE (Council for the Indian School Certificate Examinations).</p>
@@ -769,30 +826,35 @@
   </div>
 
   <!-- 3. REDDIT MODAL -->
-  <div class="og-modal-backdrop" id="redditModal">
+  <div class="og-modal-backdrop" id="redditModal" role="dialog" aria-modal="true" aria-labelledby="redditModalTitle">
     <div class="og-modal-window">
       <div class="og-modal-header">
-        <div class="og-modal-title">r/ISC Community on Reddit</div>
-        <button class="og-modal-close" onclick="closeModal('redditModal')" type="button" aria-label="Close">✕</button>
+        <div class="og-modal-title" id="redditModalTitle">r/ISC Community on Reddit</div>
+        <button class="og-modal-close" onclick="closeModal('redditModal')" type="button" aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
       </div>
       <div class="og-modal-body" style="text-align:center; padding:1.75rem 1.5rem;">
         <h3 style="font-family:var(--font-heading); font-size:1.25rem; color:var(--route-text); margin-bottom:0.45rem;">Reddit ISC Class 12 Discussions</h3>
         <p style="font-size:0.9rem; color:var(--route-muted); margin:0 auto 1.35rem; max-width:44ch;">Browse exam advice, project guides, syllabus updates, and peer recommendations on r/ISC.</p>
         <a href="https://www.reddit.com/r/ISC/" target="_blank" rel="noopener noreferrer" class="btn-primary-route" style="text-decoration:none; display:inline-flex;">
-          <span>↗ Open r/ISC on Reddit</span>
+          <span>Open r/ISC on Reddit</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
         </a>
       </div>
     </div>
   </div>
 
   <!-- 5. RESOURCE NOTIFICATIONS MODAL -->
-  <div class="og-modal-backdrop" id="notificationsModal">
+  <div class="og-modal-backdrop" id="notificationsModal" role="dialog" aria-modal="true" aria-labelledby="notificationsModalTitle">
     <div class="og-modal-window notif-modal-window">
       <div class="notif-modal-header">
-        <span class="notif-header-title">Recently Added</span>
+        <span class="notif-header-title" id="notificationsModalTitle">Recently Added</span>
         <div style="display:flex; align-items:center; gap:0.5rem;">
           <button class="notif-read-btn" id="notifMarkReadBtn" onclick="markAllNotificationsRead()" title="Mark as read" type="button">Mark read</button>
-          <button class="og-modal-close" onclick="closeModal('notificationsModal')" type="button" aria-label="Close">✕</button>
+          <button class="og-modal-close" onclick="closeModal('notificationsModal')" type="button" aria-label="Close">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
         </div>
       </div>
 
@@ -809,7 +871,9 @@
         <div class="support-progress-bar" id="supportProgressBar"></div>
       </div>
 
-      <button class="support-modal-close" id="supportModalCloseBtn" onclick="closeSupportModal()" aria-label="Close support popup" title="Close (ESC)">✕</button>
+      <button class="support-modal-close" id="supportModalCloseBtn" onclick="closeSupportModal()" aria-label="Close support popup" title="Close (ESC)" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
 
       <div class="support-modal-grid">
         <div class="support-editorial-col">
@@ -1790,7 +1854,7 @@
               </div>
               <div class="subject-dropdown-item-right">
                 <span class="subject-dropdown-item-badge">${count} notes</span>
-                ${isSelected ? '<span class="subject-dropdown-check">✓</span>' : ''}
+                ${isSelected ? '<span class="subject-dropdown-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>' : ''}
               </div>
             </button>
           `;
@@ -1828,6 +1892,10 @@
       currentFilteredNotes = subjectNotes;
       if (footerHint) {
         footerHint.textContent = `${subjectNotes.length} Notes Available`;
+      }
+      const emptySubjectLabel = document.getElementById('emptyCanvasSubjectLabel');
+      if (emptySubjectLabel) {
+        emptySubjectLabel.textContent = `${selectedSubject || currentStream} · ${subjectNotes.length} notes indexed`;
       }
 
       if (subjectNotes.length === 0) {
@@ -1912,7 +1980,12 @@
               id="foldersToggleAllBtn"
               title="${anyOpen ? 'Collapse all folders' : 'Expand all folders'}"
             >
-              <span>${anyOpen ? '▲ Collapse All' : '▼ Expand All'}</span>
+              <span style="display:inline-flex;align-items:center;gap:0.3rem;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  ${anyOpen ? '<polyline points="18 15 12 9 6 15"></polyline>' : '<polyline points="6 9 12 15 18 9"></polyline>'}
+                </svg>
+                <span>${anyOpen ? 'Collapse All' : 'Expand All'}</span>
+              </span>
             </button>
           </div>
         </div>
@@ -2228,7 +2301,7 @@
     function handleSearch(query) {
       const clearBtn = document.getElementById('searchClearBtn');
       if (clearBtn) {
-        clearBtn.style.display = query && query.length > 0 ? 'block' : 'none';
+        clearBtn.style.display = query && query.length > 0 ? 'inline-flex' : 'none';
       }
       renderSubjectNotes(query);
     }
@@ -2394,6 +2467,16 @@
 
       if (nextIndex !== currentIndex && currentFilteredNotes[nextIndex]) {
         previewFile(currentFilteredNotes[nextIndex].id, true);
+      }
+    }
+
+    function openFirstVisibleNote() {
+      if (currentFilteredNotes && currentFilteredNotes.length > 0) {
+        previewFile(currentFilteredNotes[0].id, true);
+      } else if (allNotes && allNotes.length > 0) {
+        previewFile(allNotes[0].id, true);
+      } else {
+        showToast('Notes are still loading...');
       }
     }
 
@@ -2649,7 +2732,7 @@
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(shareUrl).then(() => {
-          showToast('Unique note URL copied to clipboard! 📋');
+          showToast('Unique note URL copied to clipboard!');
         }).catch(() => {
           prompt('Copy note URL:', shareUrl);
         });
@@ -2919,15 +3002,29 @@
       `).join('');
     }
 
-    // Modal helpers
+    // Modal helpers with accessible focus restore
+    let lastModalOpener = null;
     function openModal(id) {
       const modal = document.getElementById(id);
-      if (modal) modal.classList.add('open');
+      if (!modal) return;
+      if (document.activeElement && document.activeElement !== document.body) {
+        lastModalOpener = document.activeElement;
+      }
+      modal.classList.add('open');
+      if (id !== 'spotlightModal' && id !== 'supportModal') {
+        const focusTarget = modal.querySelector('.og-modal-close, button, input, a[href]');
+        if (focusTarget) requestAnimationFrame(() => focusTarget.focus({ preventScroll: true }));
+      }
     }
 
     function closeModal(id) {
       const modal = document.getElementById(id);
       if (modal) modal.classList.remove('open');
+      if (lastModalOpener && typeof lastModalOpener.focus === 'function' && document.contains(lastModalOpener)) {
+        const opener = lastModalOpener;
+        lastModalOpener = null;
+        requestAnimationFrame(() => opener.focus({ preventScroll: true }));
+      }
     }
 
     // ─── SUPPORT ME POPUP CONTROLLER (8s auto-dismiss + random 4–5m cooldown + Home->Directory) ───
@@ -3147,6 +3244,15 @@
         });
       }
 
+      ['spotlightModal', 'disclaimerModal', 'redditModal', 'notificationsModal'].forEach((mId) => {
+        const el = document.getElementById(mId);
+        if (el) {
+          el.addEventListener('click', (e) => {
+            if (e.target === el) closeModal(mId);
+          });
+        }
+      });
+
       window.addEventListener('keydown', (e) => {
         const activeSupportEl = document.getElementById('supportModal');
         if (activeSupportEl && activeSupportEl.classList.contains('open') && !canDismissSupportModal()) {
@@ -3225,6 +3331,7 @@
     window.resetFolderOrder = resetFolderOrder;
     window.previewFile = previewFile;
     window.navigateNote = navigateNote;
+    window.openFirstVisibleNote = openFirstVisibleNote;
     window.openSpotlightSearch = openSpotlightSearch;
     window.handleSpotlightInput = handleSpotlightInput;
     window.handleSpotlightKey = handleSpotlightKey;
