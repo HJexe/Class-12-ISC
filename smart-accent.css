@@ -1,12 +1,12 @@
 /* Add this stylesheet to any ISC page. It overrides raw accent usage with safer derived tokens from theme-color-system.js. */
 :root {
-  --accent-text: var(--accent, #3bff6c);
-  --accent-on: #000;
-  --accent-border: rgba(59, 255, 108, 0.28);
-  --accent-glow: rgba(59, 255, 108, 0.22);
-  --accent-hi: rgba(59, 255, 108, 0.35);
-  --accent-subtle: rgba(59, 255, 108, 0.03);
-  --accent-nav: var(--accent, #3bff6c);
+  --accent-text: var(--accent, #58a6ff);
+  --accent-on: #04070d;
+  --accent-border: rgba(88, 166, 255, 0.28);
+  --accent-glow: rgba(88, 166, 255, 0.22);
+  --accent-hi: rgba(88, 166, 255, 0.35);
+  --accent-subtle: rgba(88, 166, 255, 0.03);
+  --accent-nav: var(--accent, #58a6ff);
 }
 .nav-link:hover,
 .nav-link.active { color: var(--accent-text); border-color: var(--accent-border); background: var(--accent-lo); box-shadow: 0 0 16px var(--accent-glow), inset 0 1px 0 color-mix(in srgb, var(--accent) 15%, transparent); }

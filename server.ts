@@ -287,7 +287,7 @@ app.get('/api/notes', (req, res) => {
 
 // Routes - serve route-aware SEO HTML for home, notes, stream, subject & workspace routes
 app.get(['/', /^\/notes(?:\/.*)?$/, '/workspace'], (req, res) => {
-  res.setHeader('Cache-Control', 'public, max-age=300, stale-while-revalidate=3600');
+  res.setHeader('Cache-Control', 'no-cache, must-revalidate');
   res.type('text/html; charset=utf-8').send(renderHtmlForRoute(req.path));
 });
 
@@ -332,8 +332,15 @@ app.use(express.static(__dirname, {
   setHeaders: (res, filePath) => {
     if (/\.(png|jpg|jpeg|webp|svg|ico|woff2)$/i.test(filePath)) {
       res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
-    } else if (/\.(css|js|json)$/i.test(filePath)) {
-      res.setHeader('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
+    } else if (/\.(css|js)$/i.test(filePath)) {
+      const reqUrl = String((res as any).req?.originalUrl || '');
+      if (/[?&]v=/.test(reqUrl)) {
+        res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+      } else {
+        res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+      }
+    } else if (/\.json$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=300, stale-while-revalidate=3600');
     }
   }
 }));
@@ -348,6 +355,7 @@ app.use((req, res, next) => {
 
 // Catch-all route to serve index.html for ISC.exe 2.0 Notes Hub
 app.use((req, res) => {
+  res.setHeader('Cache-Control', 'no-cache, must-revalidate');
   res.type('text/html; charset=utf-8').send(renderHtmlForRoute(req.path));
 });
 

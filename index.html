@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<meta name="theme-color" content="#080b11"/>
+<meta name="theme-color" content="#05070b"/>
 <meta name="google-adsense-account" content="ca-pub-4445900823954505"/>
 
 <title>Class 12 ISC Notes &amp; Prelim Papers — ISC.exe 2.0</title>
@@ -39,14 +39,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="preload" href="/notes-data.json" as="fetch" crossorigin="anonymous"/>
-<link rel="stylesheet" href="/styles.css"/>
-<link rel="stylesheet" href="/smart-accent.css"/>
+<link rel="stylesheet" href="/styles.css?v=27.3"/>
+<link rel="stylesheet" href="/smart-accent.css?v=27.3"/>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
 <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet"/></noscript>
 
 <!-- Deferred Non-Blocking Theme Scripts -->
-<script defer src="/theme-color-system.js"></script>
-<script defer src="/theme-picker.js"></script>
+<script defer src="/theme-color-system.js?v=27.3"></script>
+<script defer src="/theme-picker.js?v=27.3"></script>
 
 <script>
   // Safe fetch wrapper for sandboxed iframe environments
@@ -3036,6 +3036,7 @@
     const supportPopupState = {
       mode: 'manual',
       firstAutoCompleted: false, // Cross button appears ONLY after the 1st automatic popup finishes
+      hasShownOnce: false, // Prevent re-triggering on Home -> Notes once already shown
       remainingMs: SUPPORT_AUTO_DISMISS_MS,
       tickIntervalId: null,
       repeatTimeoutId: null,
@@ -3078,7 +3079,11 @@
     function notifyHomeToDirectoryTransition() {
       if (!supportPopupState.isAppNavigationReady) return;
 
-      // Cancel pending initial delay if the user already navigated from Home to Directory
+      // Once it has opened on the main page (or earlier), never re-open on Home -> Notes;
+      // wait for the default cooldown timer instead.
+      if (supportPopupState.hasShownOnce) return;
+
+      // Cancel pending initial delay if the user navigated from Home to Directory before it fired
       if (supportPopupState.initialTimeoutId) {
         clearTimeout(supportPopupState.initialTimeoutId);
         supportPopupState.initialTimeoutId = null;
@@ -3089,7 +3094,9 @@
 
       supportPopupState.pageChangeTimeoutId = setTimeout(() => {
         supportPopupState.pageChangeTimeoutId = null;
-        openSupportModal('auto');
+        if (!supportPopupState.hasShownOnce) {
+          openSupportModal('auto');
+        }
       }, 180);
     }
 
@@ -3126,6 +3133,16 @@
 
       clearSupportTimers();
 
+      if (supportPopupState.initialTimeoutId) {
+        clearTimeout(supportPopupState.initialTimeoutId);
+        supportPopupState.initialTimeoutId = null;
+      }
+      if (supportPopupState.pageChangeTimeoutId) {
+        clearTimeout(supportPopupState.pageChangeTimeoutId);
+        supportPopupState.pageChangeTimeoutId = null;
+      }
+
+      supportPopupState.hasShownOnce = true;
       supportPopupState.mode = mode === 'auto' ? 'auto' : 'manual';
       supportPopupState.remainingMs = SUPPORT_AUTO_DISMISS_MS;
 
